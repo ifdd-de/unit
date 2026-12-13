@@ -41,6 +41,18 @@
     "exactMatch": {
       "@id": "skos:exactMatch",
       "@type": "@id"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id"
+    },
+    "conversionMultiplier": {
+      "@id": "qudt:conversionMultiplier",
+      "@type": "xsd:decimal"
+    },
+    "conversionOffset": {
+      "@id": "qudt:conversionOffset",
+      "@type": "xsd:decimal"
     }
   },
   "@graph": [
@@ -124,6 +136,145 @@
         "{{ cookiecutter.ifdd_unit_url }}/unit/PERCENT_RH"
       ],
       "exactMatch": "http://qudt.org/vocab/quantitykind/RelativeHumidity",
+      "definedBy": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/"
+    },
+    {
+      "@id": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/ActivePower",
+      "@type": "qudt:QuantityKind",
+      "label": {
+        "en": "Active power",
+        "de": "Wirkleistung"
+      },
+      "comment": {
+        "en": "Mean value of the instantaneous power in an AC circuit.",
+        "de": "Mittelwert der Augenblicksleistung in einem Wechselstromkreis."
+      },
+      "applicableUnit": [
+        "{{ cookiecutter.ifdd_unit_url }}/unit/W",
+        "{{ cookiecutter.ifdd_unit_url }}/unit/KiloW"
+      ],
+      "exactMatch": "http://qudt.org/vocab/quantitykind/ActivePower",
+      "definedBy": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/"
+    },
+    {
+      "@id": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/ApparentPower",
+      "@type": "qudt:QuantityKind",
+      "label": {
+        "en": "Apparent power",
+        "de": "Scheinleistung"
+      },
+      "comment": {
+        "en": "Product of the RMS values of voltage and current.",
+        "de": "Produkt der Effektivwerte von Spannung und Strom."
+      },
+      "applicableUnit": [
+        "{{ cookiecutter.ifdd_unit_url }}/unit/V-A",
+        "{{ cookiecutter.ifdd_unit_url }}/unit/KiloV-A"
+      ],
+      "exactMatch": "http://qudt.org/vocab/quantitykind/ApparentPower",
+      "definedBy": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/"
+    },
+    {
+      "@id": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/Energy",
+      "@type": "qudt:QuantityKind",
+      "label": {
+        "en": "Energy",
+        "de": "Energie"
+      },
+      "comment": {
+        "en": "Capacity of a system to do work.",
+        "de": "Fähigkeit eines Systems, Arbeit zu verrichten."
+      },
+      "applicableUnit": [
+        "{{ cookiecutter.ifdd_unit_url }}/unit/W-HR",
+        "{{ cookiecutter.ifdd_unit_url }}/unit/KiloW-HR"
+      ],
+      "exactMatch": "http://qudt.org/vocab/quantitykind/Energy",
+      "definedBy": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/"
+    },
+    {
+      "@id": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/Frequency",
+      "@type": "qudt:QuantityKind",
+      "label": {
+        "en": "Frequency",
+        "de": "Frequenz"
+      },
+      "comment": {
+        "en": "Number of cycles per time.",
+        "de": "Anzahl der Schwingungen pro Zeit."
+      },
+      "applicableUnit": [
+        "{{ cookiecutter.ifdd_unit_url }}/unit/HZ"
+      ],
+      "exactMatch": "http://qudt.org/vocab/quantitykind/Frequency",
+      "definedBy": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/"
+    },
+    {
+      "@id": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/DimensionlessRatio",
+      "@type": "qudt:QuantityKind",
+      "label": {
+        "en": "Dimensionless ratio",
+        "de": "Dimensionsloses Verhältnis"
+      },
+      "comment": {
+        "en": "Ratio of two quantities of the same kind.",
+        "de": "Verhältnis zweier gleichartiger Größen."
+      },
+      "applicableUnit": [
+        "{{ cookiecutter.ifdd_unit_url }}/unit/PERCENT"
+      ],
+      "exactMatch": "http://qudt.org/vocab/quantitykind/DimensionlessRatio",
+      "definedBy": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/"
+    },
+    {
+      "@id": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/Length",
+      "@type": "qudt:QuantityKind",
+      "label": {
+        "en": "Length",
+        "de": "Länge"
+      },
+      "comment": {
+        "en": "Extent in one dimension.",
+        "de": "Ausdehnung in einer Dimension."
+      },
+      "applicableUnit": [
+        "{{ cookiecutter.ifdd_unit_url }}/unit/M"
+      ],
+      "exactMatch": "http://qudt.org/vocab/quantitykind/Length",
+      "definedBy": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/"
+    },
+    {
+      "@id": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/Area",
+      "@type": "qudt:QuantityKind",
+      "label": {
+        "en": "Area",
+        "de": "Fläche"
+      },
+      "comment": {
+        "en": "Extent of a surface.",
+        "de": "Ausdehnung einer Oberfläche."
+      },
+      "applicableUnit": [
+        "{{ cookiecutter.ifdd_unit_url }}/unit/M2"
+      ],
+      "exactMatch": "http://qudt.org/vocab/quantitykind/Area",
+      "definedBy": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/"
+    },
+    {
+      "@id": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/Volume",
+      "@type": "qudt:QuantityKind",
+      "label": {
+        "en": "Volume",
+        "de": "Volumen"
+      },
+      "comment": {
+        "en": "Extent of a body in three dimensions.",
+        "de": "Ausdehnung eines Körpers in drei Dimensionen."
+      },
+      "applicableUnit": [
+        "{{ cookiecutter.ifdd_unit_url }}/unit/M3"
+      ],
+      "exactMatch": "http://qudt.org/vocab/quantitykind/Volume",
       "definedBy": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/"
     }
   ]

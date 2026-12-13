@@ -41,6 +41,18 @@
     "exactMatch": {
       "@id": "skos:exactMatch",
       "@type": "@id"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id"
+    },
+    "conversionMultiplier": {
+      "@id": "qudt:conversionMultiplier",
+      "@type": "xsd:decimal"
+    },
+    "conversionOffset": {
+      "@id": "qudt:conversionOffset",
+      "@type": "xsd:decimal"
     }
   },
   "@graph": [
@@ -69,6 +81,8 @@
       },
       "symbol": "V",
       "quantityKind": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/Voltage",
+      "conversionMultiplier": "1.0",
+      "conversionOffset": "0",
       "exactMatch": "http://qudt.org/vocab/unit/V",
       "definedBy": "{{ cookiecutter.ifdd_unit_url }}/unit/"
     },
@@ -85,6 +99,8 @@
       },
       "symbol": "kV",
       "quantityKind": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/Voltage",
+      "conversionMultiplier": "1000.0",
+      "conversionOffset": "0",
       "exactMatch": "http://qudt.org/vocab/unit/KiloV",
       "definedBy": "{{ cookiecutter.ifdd_unit_url }}/unit/"
     },
@@ -101,6 +117,8 @@
       },
       "symbol": "A",
       "quantityKind": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/ElectricCurrent",
+      "conversionMultiplier": "1.0",
+      "conversionOffset": "0",
       "exactMatch": "http://qudt.org/vocab/unit/A",
       "definedBy": "{{ cookiecutter.ifdd_unit_url }}/unit/"
     },
@@ -117,6 +135,8 @@
       },
       "symbol": "kA",
       "quantityKind": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/ElectricCurrent",
+      "conversionMultiplier": "1000.0",
+      "conversionOffset": "0",
       "exactMatch": "http://qudt.org/vocab/unit/KiloA",
       "definedBy": "{{ cookiecutter.ifdd_unit_url }}/unit/"
     },
@@ -133,6 +153,8 @@
       },
       "symbol": "°C",
       "quantityKind": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/Temperature",
+      "conversionMultiplier": "1.0",
+      "conversionOffset": "273.15",
       "exactMatch": "http://qudt.org/vocab/unit/DEG_C",
       "definedBy": "{{ cookiecutter.ifdd_unit_url }}/unit/"
     },
@@ -149,7 +171,207 @@
       },
       "symbol": "%RH",
       "quantityKind": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/RelativeHumidity",
+      "conversionMultiplier": "0.01",
+      "conversionOffset": "0",
       "exactMatch": "http://qudt.org/vocab/unit/PERCENT_RH",
+      "definedBy": "{{ cookiecutter.ifdd_unit_url }}/unit/"
+    },
+    {
+      "@id": "{{ cookiecutter.ifdd_unit_url }}/unit/W",
+      "@type": "qudt:Unit",
+      "label": {
+        "en": "Watt",
+        "de": "Watt"
+      },
+      "comment": {
+        "en": "SI unit of power.",
+        "de": "SI-Einheit der Leistung."
+      },
+      "symbol": "W",
+      "quantityKind": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/ActivePower",
+      "conversionMultiplier": "1.0",
+      "conversionOffset": "0",
+      "exactMatch": "http://qudt.org/vocab/unit/W",
+      "definedBy": "{{ cookiecutter.ifdd_unit_url }}/unit/"
+    },
+    {
+      "@id": "{{ cookiecutter.ifdd_unit_url }}/unit/KiloW",
+      "@type": "qudt:Unit",
+      "label": {
+        "en": "Kilowatt",
+        "de": "Kilowatt"
+      },
+      "comment": {
+        "en": "1000 watt.",
+        "de": "1000 Watt."
+      },
+      "symbol": "kW",
+      "quantityKind": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/ActivePower",
+      "conversionMultiplier": "1000.0",
+      "conversionOffset": "0",
+      "exactMatch": "http://qudt.org/vocab/unit/KiloW",
+      "definedBy": "{{ cookiecutter.ifdd_unit_url }}/unit/"
+    },
+    {
+      "@id": "{{ cookiecutter.ifdd_unit_url }}/unit/W-HR",
+      "@type": "qudt:Unit",
+      "label": {
+        "en": "Watt hour",
+        "de": "Wattstunde"
+      },
+      "comment": {
+        "en": "Energy of one watt during one hour.",
+        "de": "Energie von einem Watt während einer Stunde."
+      },
+      "symbol": "W·h",
+      "quantityKind": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/Energy",
+      "conversionMultiplier": "3600.0",
+      "conversionOffset": "0",
+      "exactMatch": "http://qudt.org/vocab/unit/W-HR",
+      "definedBy": "{{ cookiecutter.ifdd_unit_url }}/unit/"
+    },
+    {
+      "@id": "{{ cookiecutter.ifdd_unit_url }}/unit/KiloW-HR",
+      "@type": "qudt:Unit",
+      "label": {
+        "en": "Kilowatt hour",
+        "de": "Kilowattstunde"
+      },
+      "comment": {
+        "en": "1000 watt hours.",
+        "de": "1000 Wattstunden."
+      },
+      "symbol": "kW·h",
+      "quantityKind": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/Energy",
+      "conversionMultiplier": "3600000.0",
+      "conversionOffset": "0",
+      "exactMatch": "http://qudt.org/vocab/unit/KiloW-HR",
+      "definedBy": "{{ cookiecutter.ifdd_unit_url }}/unit/"
+    },
+    {
+      "@id": "{{ cookiecutter.ifdd_unit_url }}/unit/V-A",
+      "@type": "qudt:Unit",
+      "label": {
+        "en": "Volt ampere",
+        "de": "Voltampere"
+      },
+      "comment": {
+        "en": "Unit of apparent power.",
+        "de": "Einheit der Scheinleistung."
+      },
+      "symbol": "V·A",
+      "quantityKind": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/ApparentPower",
+      "conversionMultiplier": "1.0",
+      "conversionOffset": "0",
+      "exactMatch": "http://qudt.org/vocab/unit/V-A",
+      "definedBy": "{{ cookiecutter.ifdd_unit_url }}/unit/"
+    },
+    {
+      "@id": "{{ cookiecutter.ifdd_unit_url }}/unit/KiloV-A",
+      "@type": "qudt:Unit",
+      "label": {
+        "en": "Kilovolt ampere",
+        "de": "Kilovoltampere"
+      },
+      "comment": {
+        "en": "1000 volt ampere.",
+        "de": "1000 Voltampere."
+      },
+      "symbol": "kV·A",
+      "quantityKind": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/ApparentPower",
+      "conversionMultiplier": "1000.0",
+      "conversionOffset": "0",
+      "exactMatch": "http://qudt.org/vocab/unit/KiloV-A",
+      "definedBy": "{{ cookiecutter.ifdd_unit_url }}/unit/"
+    },
+    {
+      "@id": "{{ cookiecutter.ifdd_unit_url }}/unit/HZ",
+      "@type": "qudt:Unit",
+      "label": {
+        "en": "Hertz",
+        "de": "Hertz"
+      },
+      "comment": {
+        "en": "SI unit of frequency.",
+        "de": "SI-Einheit der Frequenz."
+      },
+      "symbol": "Hz",
+      "quantityKind": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/Frequency",
+      "conversionMultiplier": "1.0",
+      "conversionOffset": "0",
+      "exactMatch": "http://qudt.org/vocab/unit/HZ",
+      "definedBy": "{{ cookiecutter.ifdd_unit_url }}/unit/"
+    },
+    {
+      "@id": "{{ cookiecutter.ifdd_unit_url }}/unit/PERCENT",
+      "@type": "qudt:Unit",
+      "label": {
+        "en": "Percent",
+        "de": "Prozent"
+      },
+      "comment": {
+        "en": "One hundredth.",
+        "de": "Ein Hundertstel."
+      },
+      "symbol": "%",
+      "quantityKind": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/DimensionlessRatio",
+      "conversionMultiplier": "0.01",
+      "conversionOffset": "0",
+      "exactMatch": "http://qudt.org/vocab/unit/PERCENT",
+      "definedBy": "{{ cookiecutter.ifdd_unit_url }}/unit/"
+    },
+    {
+      "@id": "{{ cookiecutter.ifdd_unit_url }}/unit/M",
+      "@type": "qudt:Unit",
+      "label": {
+        "en": "Metre",
+        "de": "Meter"
+      },
+      "comment": {
+        "en": "SI base unit of length.",
+        "de": "SI-Basiseinheit der Länge."
+      },
+      "symbol": "m",
+      "quantityKind": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/Length",
+      "conversionMultiplier": "1.0",
+      "conversionOffset": "0",
+      "exactMatch": "http://qudt.org/vocab/unit/M",
+      "definedBy": "{{ cookiecutter.ifdd_unit_url }}/unit/"
+    },
+    {
+      "@id": "{{ cookiecutter.ifdd_unit_url }}/unit/M2",
+      "@type": "qudt:Unit",
+      "label": {
+        "en": "Square metre",
+        "de": "Quadratmeter"
+      },
+      "comment": {
+        "en": "SI unit of area.",
+        "de": "SI-Einheit der Fläche."
+      },
+      "symbol": "m²",
+      "quantityKind": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/Area",
+      "conversionMultiplier": "1.0",
+      "conversionOffset": "0",
+      "exactMatch": "http://qudt.org/vocab/unit/M2",
+      "definedBy": "{{ cookiecutter.ifdd_unit_url }}/unit/"
+    },
+    {
+      "@id": "{{ cookiecutter.ifdd_unit_url }}/unit/M3",
+      "@type": "qudt:Unit",
+      "label": {
+        "en": "Cubic metre",
+        "de": "Kubikmeter"
+      },
+      "comment": {
+        "en": "SI unit of volume.",
+        "de": "SI-Einheit des Volumens."
+      },
+      "symbol": "m³",
+      "quantityKind": "{{ cookiecutter.ifdd_unit_url }}/quantitykind/Volume",
+      "conversionMultiplier": "1.0",
+      "conversionOffset": "0",
+      "exactMatch": "http://qudt.org/vocab/unit/M3",
       "definedBy": "{{ cookiecutter.ifdd_unit_url }}/unit/"
     }
   ]
